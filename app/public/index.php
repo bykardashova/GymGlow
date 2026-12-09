@@ -1,13 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <title>GymGlow</title>
-    </head>
-    <body>
-        <h1>Welcome to GymGlow</h1>
-        <p>Track. Train. Glow.</p>
-        <?php
-        echo "Working";
-        ?>
-    </body>
-</html>
+<?php
+
+require_once __DIR__ . '/../src/Controllers/HomeController.php';
+
+$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+
+if ($path === '/') {
+    $controller = new HomeController();
+    $controller->index();
+} else {
+    http_response_code(404);
+    echo "Page not found";
+}
