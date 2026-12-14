@@ -20,6 +20,13 @@ class UserService{
       if(!filter_var($email, FILTER_VALIDATE_EMAIL)){
           return "Invalid email address.";
       }
+      if (strlen($name) > 100 || strlen($email) > 255) {
+    return "Name or email is too long.";
+}
+
+if (strlen($password) < 8) {
+    return "Password must contain at least 8 characters.";
+}
     if ($this->repository->emailExists($email)){
         return "Email already exists.";
     }

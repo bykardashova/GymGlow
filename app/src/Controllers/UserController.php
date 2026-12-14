@@ -9,11 +9,20 @@ class UserController {
     }
 
     public function showRegister(): void {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32)); // Generate a CSRF token for the registration form
+
        $error = null;
-       require __DIR__ . '/../../Views/register.php';
+       require __DIR__ . '/../Views/register.php';
     }
 
     public function register(): void {
+        // Check if the CSRF token is valid
+        $token = $_POST['csrf_token'] ?? '';
+        if (!isset($_SESSION['csrf_token']) || !is_string($token) || !hash_equals($_SESSION['csrf_token'],$token)){
+            http_response_code(403);
+            echo "Invalid CSRF token";
+            return;
+        }
         $name = $_POST['name'] ?? '';
         $email = $_POST['email'] ?? '';
         $password = $_POST['password'] ?? '';
@@ -30,7 +39,7 @@ class UserController {
             exit;
         } 
         
-            require __DIR__ . '/../../Views/register.php';
+            require __DIR__ . '/../Views/register.php';
         
 
 
