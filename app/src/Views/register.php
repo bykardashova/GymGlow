@@ -13,7 +13,7 @@
 <?php endif; ?>
     <form method="POST" action="/register"
         <input type="hidden" name="csrf_token" 
-        value="invalid_token">
+        value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
         <label for="name">Name:</label>
         <input type="text" id="name" name="name" required>
         <br>
