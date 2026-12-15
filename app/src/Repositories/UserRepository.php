@@ -26,4 +26,14 @@ class UserRepository{
             
     
     }
+    public function findByEmail(string $email): ?User{
+        $sql = "SELECT * FROM users WHERE email = :email";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['email' => $email]);
+        $user = $stmt->fetchObject(User::class);
+        if($user === false){
+            return null;
+        }
+        return $user;
+    }
 }

@@ -45,4 +45,49 @@ class UserController {
 
        
     }
+    public function showLogin(): void {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32)); // Generate a CSRF token for the login form
+        $error = null;
+        require __DIR__ . '/../Views/login.php';
+    }
+    public function login(): void {
+        // Check if the CSRF token is valid
+        $token = $_POST['csrf_token'] ?? '';
+        if (!isset($_SESSION['csrf_token']) || !is_string($token) || !hash_equals($_SESSION['csrf_token'],$token)){
+            http_response_code(403);
+            echo "Invalid security token";
+            return;
+        }
+        $email = $_POST['email'] ?? '';
+        $password = $_POST['password'] ?? '';
+
+        if (!is_string($email) || !is_string($password)) {
+            $error = "Invalid input.";
+        } else {
+            $user = $this->service->login($email, $password);
+        }
+
+        if ($user !== null) {
+           session_regenerate_id(true); 
+            $_SESSION['user_id'] = $user->id;
+            $_SESSION['user_name'] = $user->name;
+            header('Location: /dashboard', true, 303);
+            exit;
+        }
+        $error = "Invalid email or password."; 
+
+        require __DIR__ . '/../Views/login.php';
+    }
+    public function logout(): void {
+        $token = $_POST['csrf_token'] ?? '';
+        if (!isset($_SESSION['csrf_token']) || !is_string($token) || !hash_equals($_SESSION['csrf_token'],$token)){
+            http_response_code(403);
+            echo "Invalid security token";
+            return;
+        }
+        $_SESSION = [];
+        session_regenerate_id(true);
+        header('Location: /login', true, 303);
+        exit;
+    }
 }

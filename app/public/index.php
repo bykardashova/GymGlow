@@ -4,6 +4,7 @@ require_once __DIR__ . '/../src/Controllers/HomeController.php';
 require_once __DIR__. '/../src/Config/Database.php';
 require_once __DIR__ . '/../src/Repositories/UserRepository.php';
 require_once __DIR__ . '/../src/Controllers/UserController.php';
+require_once __DIR__ . '/../src/Controllers/DashboardController.php';
 
 
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
@@ -22,6 +23,19 @@ if ($path === '/') {
 
 } elseif ($path === '/register' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $userController->register();
+} elseif ($path === '/login' && $_SERVER['REQUEST_METHOD'] === 'GET') {
+    $userController->showLogin();
+
+} elseif ($path === '/login' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $userController->login();
+
+} elseif ($path === '/dashboard') {
+    $dashboardController = new DashboardController();
+    $dashboardController->index();
+
+} elseif ($path === '/logout' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $userController->logout();
+   
 
 } else {
     http_response_code(404);

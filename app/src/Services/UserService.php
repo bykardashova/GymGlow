@@ -22,6 +22,15 @@ class UserService{
       }
       if (strlen($name) > 100 || strlen($email) > 255) {
     return "Name or email is too long.";
+
+    $user = $this->repository->findByEmail($email);
+    if($user === null){
+        return null; // User does not exist, registration can be completed.
+    }
+    if(!password_verify($password, $user->password_hash)){
+        return null; // Password does not match, registration can be completed.
+    }
+    return $user; // User exists and password matches, registration cannot be completed.
 }
 
 if (strlen($password) < 8) {
@@ -36,5 +45,20 @@ if (strlen($password) < 8) {
     $user->password_hash = password_hash($password, PASSWORD_DEFAULT); //password_hash is a function to hash the password using a strong algorithm
     $this->repository->create($user); //saves the user to the database
     return null; // Registration successful
+    }
+    public function login(string $email, string $password): ?User {
+        $email = trim($email);
+        if ($email === '' || $password === '') {
+            return null; // Invalid input
+        }
+                
+        $user = $this->repository->findByEmail($email);
+        if ($user === null) {
+            return null; // User not found
+        }
+        if (!password_verify($password, $user->password_hash)) {
+            return null; // Invalid password
+        }
+        return $user; // Login successful
     }
 }
