@@ -1,5 +1,13 @@
 <?php
+
+ini_set('session.use_strict_mode', '1');
+
+session_set_cookie_params([
+    'httponly' => true,
+    'samesite' => 'Lax'
+]);
 session_start();
+
 require_once __DIR__ . '/../src/Controllers/HomeController.php';
 require_once __DIR__. '/../src/Config/Database.php';
 require_once __DIR__ . '/../src/Repositories/UserRepository.php';
