@@ -11,13 +11,13 @@
 
     <p>This is your personal GymGlow dashboard.</p>
 <a href="/exercises">Exercise Library</a>
+<a href="/workouts">My Workouts</a>
     <form method="POST" action="/logout">
 
     <input type="hidden" name="csrf_token"
            value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
 
     <button type="submit">Logout</button>
-
 </form>
 </body>
 </html>

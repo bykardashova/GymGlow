@@ -14,6 +14,7 @@ require_once __DIR__ . '/../src/Repositories/UserRepository.php';
 require_once __DIR__ . '/../src/Controllers/UserController.php';
 require_once __DIR__ . '/../src/Controllers/DashboardController.php';
 require_once __DIR__ . '/../src/Controllers/ExerciseController.php';
+require_once __DIR__ . '/../src/Controllers/WorkoutController.php';
 
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $database = new Database();
@@ -25,6 +26,9 @@ $categoryRepository = new CategoryRepository($pdo);
 $exerciseRepository = new ExerciseRepository($pdo);
 $exerciseService = new ExerciseService($exerciseRepository, $categoryRepository);
 $exerciseController = new ExerciseController($exerciseService);
+$workoutRepository = new WorkoutRepository($pdo);
+$workoutService = new WorkoutService($workoutRepository);
+$workoutController = new WorkoutController($workoutService);
 
 if ($path === '/') {
     $controller = new HomeController();
@@ -49,6 +53,12 @@ if ($path === '/') {
     $userController->logout();
 } elseif ($path === '/exercises' && $_SERVER['REQUEST_METHOD'] === 'GET') {
     $exerciseController->index();
+} elseif ($path === '/workouts' && $_SERVER['REQUEST_METHOD'] === 'GET') {
+    $workoutController->index();
+} elseif ($path === '/workouts/create' && $_SERVER['REQUEST_METHOD'] === 'GET') {
+    $workoutController->showCreate();
+} elseif ($path === '/workouts/create' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $workoutController->create();
 } else {
     http_response_code(404);
     echo "Page not found";
