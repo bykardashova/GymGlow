@@ -13,7 +13,7 @@ require_once __DIR__. '/../src/Config/Database.php';
 require_once __DIR__ . '/../src/Repositories/UserRepository.php';
 require_once __DIR__ . '/../src/Controllers/UserController.php';
 require_once __DIR__ . '/../src/Controllers/DashboardController.php';
-
+require_once __DIR__ . '/../src/Controllers/ExerciseController.php';
 
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $database = new Database();
@@ -21,6 +21,10 @@ $pdo = $database->connect();
 $userRepository = new UserRepository($pdo);
 $userService = new UserService($userRepository);
 $userController = new UserController($userService);
+$categoryRepository = new CategoryRepository($pdo);
+$exerciseRepository = new ExerciseRepository($pdo);
+$exerciseService = new ExerciseService($exerciseRepository, $categoryRepository);
+$exerciseController = new ExerciseController($exerciseService);
 
 if ($path === '/') {
     $controller = new HomeController();
@@ -43,8 +47,8 @@ if ($path === '/') {
 
 } elseif ($path === '/logout' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $userController->logout();
-   
-
+} elseif ($path === '/exercises' && $_SERVER['REQUEST_METHOD'] === 'GET') {
+    $exerciseController->index();
 } else {
     http_response_code(404);
     echo "Page not found";

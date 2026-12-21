@@ -10,7 +10,7 @@
     <h1>Welcome, <?= htmlspecialchars($_SESSION['user_name']) ?>!</h1>
 
     <p>This is your personal GymGlow dashboard.</p>
-
+<a href="/exercises">Exercise Library</a>
     <form method="POST" action="/logout">
 
     <input type="hidden" name="csrf_token"
