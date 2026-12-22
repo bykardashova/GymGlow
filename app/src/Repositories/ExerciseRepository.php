@@ -20,21 +20,30 @@ class ExerciseRepository
         return $stmt->fetchAll(PDO::FETCH_CLASS, Exercise::class);
     }
     public function getByCategory(int $categoryId): array
-{
-    $sql = "SELECT * FROM exercises WHERE category_id = :category_id";
+    {
+        $sql = "SELECT * FROM exercises WHERE category_id = :category_id";
 
-    $stmt = $this->pdo->prepare($sql);
-    $stmt->execute(['category_id' => $categoryId]);
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['category_id' => $categoryId]);
 
-    return $stmt->fetchAll(PDO::FETCH_CLASS, Exercise::class);
-}
-public function search(string $name): array
-{
-    $sql = "SELECT * FROM exercises WHERE name LIKE :name";
+        return $stmt->fetchAll(PDO::FETCH_CLASS, Exercise::class);
+    }
+    public function search(string $name): array
+    {
+        $sql = "SELECT * FROM exercises WHERE name LIKE :name";
 
-    $stmt = $this->pdo->prepare($sql);
-    $stmt->execute(['name' => '%' . $name . '%']);
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['name' => '%' . $name . '%']);
 
-    return $stmt->fetchAll(PDO::FETCH_CLASS, Exercise::class);
-}
+        return $stmt->fetchAll(PDO::FETCH_CLASS, Exercise::class);
+    }
+    public function exists(int $exerciseId): bool
+    {
+        $sql = "SELECT id FROM exercises WHERE id = :id";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['id' => $exerciseId]);
+
+        return $stmt->fetch() !== false;
+    }
 }
