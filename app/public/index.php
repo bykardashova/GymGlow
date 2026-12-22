@@ -59,6 +59,12 @@ if ($path === '/') {
     $workoutController->showCreate();
 } elseif ($path === '/workouts/create' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $workoutController->create();
+} elseif ($path === '/workouts/edit' && $_SERVER['REQUEST_METHOD'] === 'GET') {
+    $workoutController->showEdit();
+} elseif ($path === '/workouts/edit' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $workoutController->update();
+} elseif ($path === '/workouts/delete' && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $workoutController->delete();
 } else {
     http_response_code(404);
     echo "Page not found";

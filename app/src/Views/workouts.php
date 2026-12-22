@@ -23,6 +23,18 @@
         <p>Date: <?= htmlspecialchars($workout->workout_date) ?></p>
 
         <p>Notes: <?= htmlspecialchars($workout->notes ?? '') ?></p>
+        <a href="/workouts/edit?id=<?= $workout->id ?>">Edit</a>
+
+        <form method="POST" action="/workouts/delete">
+
+            <input type="hidden" name="csrf_token"
+                value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+
+            <input type="hidden" name="id" value="<?= $workout->id ?>">
+
+            <button type="submit">Delete</button>
+
+        </form>
 
         <hr>
 

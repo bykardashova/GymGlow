@@ -16,7 +16,10 @@ class WorkoutService
         return $this->repository->getByUserId($userId);
     }
 
-  
+    public function getWorkout(int $workoutId, int $userId): ?Workout
+    {
+        return $this->repository->findById($workoutId, $userId);
+    }
 
     private function validate(string $name, string $date, string $notes): ?string
     {
@@ -67,6 +70,40 @@ class WorkoutService
         return null;
     }
 
-    
-   
+    public function update(int $workoutId, int $userId, string $name, string $date, string $notes): ?string
+    {
+        $workout = $this->getWorkout($workoutId, $userId);
+
+        if ($workout === null) {
+            return "Workout not found.";
+        }
+
+        $name = trim($name);
+        $notes = trim($notes);
+
+        $error = $this->validate($name, $date, $notes);
+
+        if ($error !== null) {
+            return $error;
+        }
+
+        $workout->name = $name;
+        $workout->workout_date = $date;
+        $workout->notes = $notes;
+
+        $this->repository->update($workout);
+
+        return null;
+    }
+
+    public function delete(int $workoutId, int $userId): bool
+    {
+        if ($this->getWorkout($workoutId, $userId) === null) {
+            return false;
+        }
+
+        $this->repository->delete($workoutId, $userId);
+
+        return true;
+    }
 }
