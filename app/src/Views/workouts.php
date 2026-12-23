@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Workouts - GymGlow</title>
 </head>
+
 <body>
 
     <h1>My Workouts</h1>
@@ -23,6 +25,9 @@
         <p>Date: <?= htmlspecialchars($workout->workout_date) ?></p>
 
         <p>Notes: <?= htmlspecialchars($workout->notes ?? '') ?></p>
+
+        <a href="/workouts/details?id=<?= $workout->id ?>">View Workout</a>
+
         <a href="/workouts/edit?id=<?= $workout->id ?>">Edit</a>
 
         <form method="POST" action="/workouts/delete">
@@ -41,4 +46,5 @@
     <?php endforeach; ?>
 
 </body>
+
 </html>
